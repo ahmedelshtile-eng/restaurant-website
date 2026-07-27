@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+     <!-- Render All Elments Normally -->
+    <link rel="stylesheet" href="css/normaliz.css" />
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/style_R.css">
+    <link rel="stylesheet" href="css/form.css">
+    <!-- font-family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>menu</title>
+</head>
+<body>
+    
+     <nav>
+      <h1>Ocean Bite</h1>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="">Gellery</a></li>
+        <li><a href="https://wa.me/qr/R2LVDMMOHDOQK1">Contact</a></li>
+        <li><a class="back-btn" href="index.html">← Back</a></li>
+      </ul>
+      <div class="menu-toggle">☰</div>
+    </nav>
+    
+    <section class="menu-page">
+    <h2> Our menu</h2>
+    <img src="image/menu.jpg" alt="Ocean Bite Menu">
+        </section>
+
+    <footer>
+      <div class="footer-content">
+        <h2>Ocean Bite</h2>
+
+        <p>
+          Fresh seafood, unforgettable taste, and exceptional service every day.
+        </p>
+
+        <div class="social-links">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">Twitter</a>
+        </div>
+
+        <p class="copyright">&copy; © 2026 Ocean Bite. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+       
+    <script>
+const menu = document.querySelector(".menu-toggle");
+const links = document.querySelector(".nav-links");
+const nav = document.querySelector("nav");
+
+menu.onclick = function () {
+
+    links.classList.toggle("active");
+    nav.classList.toggle("active");
+
+    if (links.classList.contains("active")) {
+        menu.innerHTML = "✖";
+    } else {
+        menu.innerHTML = "☰";
+    }
+
+};
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.onclick = function(){
+
+        links.classList.remove("active");
+        nav.classList.remove("active");
+        menu.innerHTML = "☰";
+
+    }
+
+});
+</script>
+</body>
+</html>

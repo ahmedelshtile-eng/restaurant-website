@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/form.css" />
+    <!-- Render All Elments Normally -->
+    <link rel="stylesheet" href="css/normaliz.css" />
+    <!-- font-family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Book a Table</title>
+  </head>
+  <body>
+    <nav>
+      <h1>Ocean Bite</h1>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html"> Our Menu</a></li>
+        <li><a href="">Gellery</a></li>
+        <li><a href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap">Contact</a></li>
+        <li><a class="back-btn" href="index.html">← Back</a></li>
+      </ul>
+      <div class="menu-toggle">☰</div>
+    </nav>
+    <section class="booking-header">
+      <h2>Book a Table</h2>
+      <p>Reserve your table and enjoy the freshest seafood with us.</p>
+    </section>
+
+    <form class="booking-form">
+      <div>
+        <label for="name">Full Name</label>
+        <input
+          id="name"
+          type="text"
+          required
+          placeholder="Enter Your Full Name"
+        />
+      </div>
+
+      <div>
+        <label for="email">Email Address</label>
+        <input id="email" type="email" required placeholder="Email" />
+      </div>
+      <div>
+        <label for="tel">Phone Number</label>
+        <input id="tel" type="tel" required  placeholder="Enter YOur Phone Number"/>
+      </div>
+      <div>
+        <label for="numog">Number of Guests</label>
+        <select id="numog" name="Number of Guests">
+          <option value="" selected disabled>select Guests</option>
+          <option value="1">people 1</option>
+          <option value="3">people 2</option>
+          <option value="4">people 3</option>
+          <option value="5">people 4</option>
+          <option value="6">people 5</option>
+          <option value="7">people +6</option>
+        </select>
+      </div>
+      <div>
+        <label for="date">Date</label>
+        <input id="date" type="date" required />
+      </div>
+      <div>
+        <label for="time">Time</label>
+        <input id="time" type="time" />
+      </div>
+
+      <div>
+        <label for="nog">Table Type</label>
+        <select id="nog" name="Number of Guests" required>
+          <option value="" selected disabled>Table Type</option>
+          <option value="2">InDoor</option>
+          <option value="3">Outdoor</option>
+          <option value="4">Window Seat</option>
+          <option value="5">Family Table</option>
+          <option value="6">VIP Table</option>
+        </select>
+      </div>
+      <div>
+        <button type="submit">Book Now</button>
+      </div>
+    </form>
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 Ocean Bite. All Rights Reserved.</p>
+    </footer>
+
+
+
+    
+    <script>
+const menu = document.querySelector(".menu-toggle");
+const links = document.querySelector(".nav-links");
+const nav = document.querySelector("nav");
+
+menu.onclick = function () {
+
+    links.classList.toggle("active");
+    nav.classList.toggle("active");
+
+    if (links.classList.contains("active")) {
+        menu.innerHTML = "✖";
+    } else {
+        menu.innerHTML = "☰";
+    }
+
+};
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.onclick = function(){
+
+        links.classList.remove("active");
+        nav.classList.remove("active");
+        menu.innerHTML = "☰";
+
+    }
+
+});
+</script>
+  </body>
+</html>

@@ -1,0 +1,988 @@
+/* Global */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background: #111827;
+  color: #f8fafc;
+  overflow-x: hidden;
+  animation: fadePage 1s ease;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Navbar */
+
+nav {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  height: 80px;
+
+  padding: 0 80px;
+
+  background: #1f2937;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  z-index: 1000;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+}
+
+nav h1 {
+  color: #f59e0b;
+
+  font-size: 32px;
+
+  font-weight: 700;
+}
+
+nav ul {
+  display: flex;
+
+  align-items: center;
+
+  gap: 40px;
+}
+
+nav ul li a {
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: 500;
+
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  color: #f59e0b;
+}
+
+.book {
+  background: #f59e0b;
+
+  color: #111827;
+
+  padding: 14px 28px;
+
+  border-radius: 10px;
+
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.book:hover {
+  background: #d97706;
+
+  color: white;
+}
+
+/* Hero */
+
+.hero {
+  min-height: 100vh;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 150px 80px 80px;
+
+  gap: 70px;
+}
+
+.hero_content {
+  flex: 1;
+}
+
+.hero_content h1 {
+  font-size: 60px;
+
+  line-height: 1.2;
+
+  margin-bottom: 25px;
+
+  color: white;
+}
+
+.hero_content p {
+  color: #d1d5db;
+
+  font-size: 20px;
+
+  line-height: 1.9;
+
+  max-width: 560px;
+}
+
+.byttons {
+  display: flex;
+
+  gap: 20px;
+
+  margin-top: 40px;
+}
+
+.explor {
+  background: #f59e0b;
+
+  color: #111827;
+
+  padding: 15px 30px;
+
+  border-radius: 10px;
+
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.explor:hover {
+  background: #d97706;
+
+  color: white;
+}
+
+.table {
+  border: 2px solid #f59e0b;
+
+  color: #f59e0b;
+
+  padding: 15px 30px;
+
+  border-radius: 10px;
+
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.table:hover {
+  background: #f59e0b;
+
+  color: #111827;
+}
+
+.hero_image {
+  flex: 1;
+
+  display: flex;
+
+  justify-content: flex-end;
+}
+
+.hero_image img {
+  width: 100%;
+
+  max-width: 520px;
+
+  border-radius: 35px;
+
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+
+  transition: 0.4s;
+}
+
+.hero_image img:hover {
+  transform: scale(1.03);
+}
+
+/* =======================
+   Responsive
+======================= */
+
+@media (max-width: 992px) {
+  nav {
+    padding: 0 30px;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+
+    text-align: center;
+
+    padding: 140px 30px 60px;
+  }
+
+  .hero_content p {
+    max-width: 100%;
+  }
+
+  .byttons {
+    justify-content: center;
+  }
+
+  .hero_image {
+    justify-content: center;
+  }
+}
+
+/* popular dishes */
+.cont {
+  background-color: #111827;
+
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+.cardes {
+  padding: 100px 80px;
+}
+.cardes h2 {
+  font-size: 42px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 60px;
+}
+.cardes > p {
+  text-align: center;
+  margin-bottom: 60px;
+  font-size: 18px;
+  color: #d1d5db;
+  line-height: 1.8;
+  max-width: 600;
+}
+.cardes p {
+  margin: 15px 0;
+}
+.card1,
+.card2,
+.card3,
+.card4 {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f2937;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  transition: 0.4s;
+  overflow: hidden;
+}
+.card1:hover,
+.card2:hover,
+.card3:hover,
+.card4:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.cardes img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin: 20px 0;
+  transition: 0.4s;
+}
+.cardes img:hover {
+  transform: scale(1.08);
+}
+.cardes h3 {
+  font-size: 26px;
+  color: #ffffff;
+  font-weight: 700;
+  margin-top: 15px;
+}
+.cardes span {
+  color: #f59e0b;
+  font-size: 20px;
+}
+.cardes a {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  margin-top: 20px;
+  padding: 14px;
+  background-color: #f59e0b;
+  color: #111827;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.cardes a:hover {
+  background-color: #d97706;
+  color: #d1d5db;
+}
+
+/* ************************* */
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 70px;
+  background-color: #111827;
+  padding: 100px 80px;
+}
+
+.about-image img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  transition: 0.4s;
+  flex: 1;
+}
+.about-image img:hover {
+  transform: scale(1.2);
+}
+.about-content h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f59e0b;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+.about-content h2 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 25px;
+}
+.about-content p {
+  font-size: 18px;
+  line-height: 1.9;
+  color: #d1d5db;
+  margin-bottom: 35px;
+}
+.about-content span {
+  font-weight: 700;
+  color: #f59e0b;
+  transition: 0.3s;
+}
+
+.about-content:hover span {
+  color: #ffd166;
+}
+.about-content a {
+  display: inline-block;
+  padding: 15px 32px;
+  background: #f59e0b;
+  color: #111827;
+  border-radius: 10px;
+  font-weight: 600;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.about-content a:hover {
+  background: #d97706;
+  color: white;
+}
+
+/* ************************* */
+.chef {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 70px;
+  padding: 100px 80px;
+  background: #111827;
+}
+
+.chef-image,
+.chef-content {
+  flex: 1;
+}
+
+.chef-image {
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.chef-image img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  transition: 0.4s;
+}
+
+.chef-image img:hover {
+  transform: scale(1.05);
+}
+
+.chef-content h2 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 25px;
+}
+
+.chef-content p {
+  font-size: 18px;
+  line-height: 1.9;
+  color: #d1d5db;
+}
+
+.chef-content span {
+  color: #f59e0b;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.chef-content:hover span {
+  color: #ffd166;
+}
+
+/* ****************** */
+
+.gallery {
+  background-color: #111827;
+  padding: 100px 80px;
+}
+.gallery h2 {
+  font-size: 42px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 60px;
+}
+.gallery p {
+  text-align: center;
+  margin-bottom: 60px;
+  font-size: 18px;
+  color: #d1d5db;
+  line-height: 1.8;
+  max-width: 600px;
+}
+
+.gallery-images {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  width: 100%;
+  background-color: #1f2937;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  transition: 0.4s;
+}
+.gallery-images img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+  transition: 0.4s;
+  cursor: pointer;
+}
+
+.gallery-images img:hover {
+  transform: scale(1.05);
+}
+/* ************************ */
+
+.Testimonials {
+  background-color: #111827;
+  padding: 100px 80px;
+}
+.Testimonials-cont {
+  padding: 100px 80px;
+  background-color: #111827;
+
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+.Testimonials h2 {
+  font-size: 42px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 60px;
+}
+.Testimonials-cont p {
+  text-align: center;
+  margin-bottom: 60px;
+  font-size: 18px;
+  color: #d1d5db;
+  line-height: 1.8;
+  max-width: 600px;
+}
+.Testimonials-cont p {
+  margin: 15px 0;
+}
+.Testimonials-card {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f2937;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  transition: 0.4s;
+  overflow: hidden;
+}
+.Testimonials-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.Testimonials-card p {
+  text-align: center;
+  color: #d1d5db;
+  line-height: 1.8;
+}
+.Testimonials-card img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 20px;
+  transition: 0.4s;
+}
+.Testimonials-card img:hover {
+  transform: scale(1.08);
+}
+.Testimonials-card h3 {
+  font-size: 26px;
+  color: #f59e0b;
+  font-weight: 700;
+  margin-top: 15px;
+}
+.last-bootun {
+  display: inline-block;
+  padding: 15px 32px;
+  background: #f59e0b;
+  color: #111827;
+  border-radius: 10px;
+  font-weight: 600px;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.last-bootun:hover {
+  background: #d97706;
+  color: white;
+}
+footer {
+  background: #0f172a;
+  padding: 40px 80px;
+  text-align: center;
+  border-top: 1px solid #334155;
+}
+footer p {
+  color: #94a3b8;
+  font-size: 16px;
+}
+@media (max-width: 992px) {
+  nav {
+    padding: 0 30px;
+  }
+
+  .hero,
+  .info,
+  .chef {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cont,
+  .gallery-images,
+  .Testimonials-container {
+    justify-content: center;
+  }
+}
+/* ==========================
+ /* ===========================
+   Mobile Responsive
+=========================== */
+/* =========================
+   Mobile Navbar
+========================= */
+
+.menu-toggle {
+  display: none;
+  font-size: 32px;
+  color: #fff;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  nav {
+    padding: 20px;
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .nav-links.active {
+    display: flex;
+    animation: fade 0.3s ease;
+  }
+
+  .book {
+    display: none;
+  }
+
+  nav.active .book {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+  }
+  /* Gallery Mobile */
+
+.gallery {
+    padding: 60px 20px;
+}
+
+.gallery h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.gallery p {
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+.gallery-images {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.gallery-images img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* Testimonials Mobile */
+
+.Testimonials {
+    padding: 60px 20px;
+}
+
+.Testimonials h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.Testimonials p {
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+.Testimonials-cont {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 0;
+}
+
+.Testimonials-card {
+    width: 100%;
+    padding: 20px;
+}
+
+.Testimonials-card img {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 15px;
+}
+
+.Testimonials-card h3 {
+    font-size: 20px;
+    text-align: center;
+}
+
+.Testimonials-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: center;
+}
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+        /* ANIMATIONS */
+
+
+/* form  */
+body {
+  animation: pageFade 1s ease;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/*  hero */
+.hero_content {
+  animation: leftMove 1s ease;
+}
+
+.hero_image {
+  animation: rightMove 1s ease;
+}
+
+@keyframes leftMove {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes rightMove {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* titel */
+
+.cardes h2,
+.about-content h2,
+.chef-content h2,
+.gallery h2,
+.Testimonials h2 {
+  animation: fadeDown 1s ease;
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* imgs  */
+
+.hero_image img,
+.about-image img,
+.chef-image img,
+.gallery-images img,
+.Testimonials-card img {
+  transition: 0.4s ease;
+}
+
+.hero_image img:hover,
+.about-image img:hover,
+.chef-image img:hover,
+.gallery-images img:hover,
+.Testimonials-card img:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+/* logo */
+
+nav h1 {
+  transition: 0.3s;
+}
+
+nav h1:hover {
+  transform: scale(1.08);
+  color: #ffd166;
+}
+
+/* links */
+
+nav ul li a {
+  position: relative;
+}
+
+nav ul li a::after {
+  content: "";
+  position: absolute;
+
+  left: 0;
+  bottom: -6px;
+
+  width: 0;
+  height: 2px;
+
+  background: #f59e0b;
+
+  transition: 0.3s;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+/*  botunes */
+
+.book,
+.explor,
+.table,
+.last-bootun,
+.back-btn,
+.booking-form button,
+.cardes a,
+.about-content a {
+  transition: 0.35s;
+}
+
+.book:hover,
+.explor:hover,
+.table:hover,
+.last-bootun:hover,
+.back-btn:hover,
+.booking-form button:hover,
+.cardes a:hover,
+.about-content a:hover {
+  transform: translateY(-5px);
+}
+
+/*  cardes */
+
+.card1,
+.card2,
+.card3,
+.card4 {
+  transition: 0.35s;
+}
+
+.card1:hover,
+.card2:hover,
+.card3:hover,
+.card4:hover {
+  transform: translateY(-12px) scale(1.03);
+}
+
+/* cardes*/
+
+.Testimonials-card {
+  transition: 0.35s;
+}
+
+.Testimonials-card:hover {
+  transform: translateY(-12px) scale(1.03);
+}
+
+/*gallery img */
+
+.gallery-images img {
+  transition: 0.4s;
+}
+
+.gallery-images img:hover {
+  transform: scale(1.08) rotate(2deg);
+}
+
+/*form */
+
+.booking-form {
+  animation: upMove 1s ease;
+}
+
+@keyframes upMove {
+  from {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* الحقول */
+
+.booking-form input,
+.booking-form select {
+  transition: 0.3s;
+}
+
+.booking-form input:hover,
+.booking-form select:hover {
+  transform: scale(1.02);
+}
+
+/* foter */
+
+footer {
+  animation: footerShow 1.3s ease;
+}
+
+@keyframes footerShow {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

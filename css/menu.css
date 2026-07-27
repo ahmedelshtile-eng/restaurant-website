@@ -1,0 +1,25 @@
+
+.menu-page{
+    min-height:100vh;
+    padding:120px 20px 60px;
+    text-align:center;
+    background:#111827;
+}
+
+.menu-page h2{
+    font-size:48px;
+    color:#F59E0B;
+    margin-bottom:40px;
+}
+
+.menu-page img{
+    width:100%;
+    max-width:900px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+    transition:.4s;
+}
+
+.menu-page img:hover{
+    transform:scale(1.02);
+}
